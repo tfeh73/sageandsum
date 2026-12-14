@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Fee Calculator for EU Sellers (€) | Sage and Sum</title><meta name="description" content="Free Etsy fee calculator in euros: listing fee, 6.5% transaction fee, 4% + €0.30 payment processing, Offsite Ads and VAT on fees. See your profit per sale and the price you need for a target profit."><link rel="stylesheet" href="../style.css"></head><body>
+<header><div class="in"><a href="../index.html">Sage and Sum</a><nav><a href="../index.html#tools">Free tools</a><a href="../index.html#templates">Templates</a><a href="https://www.etsy.com/shop/SageandSumDesign">Etsy shop</a></nav></div></header>
+<main><h1>Etsy fee calculator for EU sellers</h1><p class="lead">See what Etsy takes from one sale and what you actually keep. Set up for shops with a bank account in the Netherlands, Germany, Belgium, France and most other euro countries.</p>
+<div class="card"><div class="row">
+<div><label for="price">Item price (€)</label><input id="price" type="number" min="0" step="0.5" value="12"></div>
+<div><label for="ship">Shipping you charge (€)</label><input id="ship" type="number" min="0" step="0.5" value="0"></div>
+<div><label for="cost">Your cost per item (€)</label><input id="cost" type="number" min="0" step="0.5" value="0"></div>
+<div><label for="shipcost">Your shipping and packaging cost (€)</label><input id="shipcost" type="number" min="0" step="0.5" value="0"></div>
+</div><div class="row">
+<div><label for="list">Listing fee (€)</label><input id="list" type="number" min="0" step="0.01" value="0.18"></div>
+<div><label for="vat">VAT on Etsy fees (%)</label><input id="vat" type="number" min="0" step="1" value="21"></div>
+<div><label for="ads">Offsite Ads</label><select id="ads"><option value="0">Sale not from Offsite Ads</option><option value="0.15">Offsite Ads sale (15%)</option><option value="0.12">Offsite Ads sale (12%)</option></select></div>
+<div><label for="target">Profit you want per sale (€)</label><input id="target" type="number" min="0" step="0.5" value="10"></div>
+</div><div id="out"></div></div>
+<h2>How Etsy fees work for EU sellers</h2>
+<table><tr><th>Fee</th><th>Amount</th><th>Charged on</th></tr>
+<tr><td>Listing fee</td><td>$0.20 (shown here as about €0.18)</td><td>Each listing for 4 months, and again when an auto-renewing listing sells</td></tr>
+<tr><td>Transaction fee</td><td>6.5%</td><td>Item price plus shipping and gift wrap</td></tr>
+<tr><td>Payment processing</td><td>4% + €0.30</td><td>The whole order, for a bank account in most euro countries</td></tr>
+<tr><td>Offsite Ads</td><td>15% (12% for shops past $10,000 in yearly sales), at most $100 per order</td><td>Only orders that came from an Etsy ad on another site</td></tr>
+<tr><td>VAT on fees</td><td>Your country's rate, e.g. 21% in the Netherlands</td><td>Etsy's fees, if Etsy has no VAT number for your shop. Set it to 0 if your fees come without VAT</td></tr></table>
+<p class="note">Fee rates checked on 12 December 2026 against <a href="https://help.etsy.com/hc/articles/115015628847">Etsy's payment processing fees by country</a> and <a href="https://help.etsy.com/hc/en-us/articles/115014483627-">Etsy's fees overview</a>. Etsy can change its fees, and some countries add a regulatory operating fee, so check your own Etsy payment account before you set prices. Processing is charged on the order total including tax; this calculator uses price plus shipping, so it can be a few cents low. An estimate for planning, not financial or tax advice.</p>
+<div class="cta"><h2>Track every sale, not just one</h2><p>The <b>Shop Profit Tracker</b> (€14) is a spreadsheet for Excel and Google Sheets that records your sales, seller fees and expenses, and shows your profit per product.</p><a class="btn" href="https://www.etsy.com/listing/4635976975">See it on Etsy</a></div>
+<script>
+const e=n=>(n<0?'−€':'€')+Math.abs(n).toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const v=id=>Math.max(0,parseFloat(document.getElementById(id).value)||0);
+const CAP=85; // Offsite Ads cap of $100 per order, about €85
+function calc(p,s,c,sc,l,vat,ads){const sale=p+s;const tx=sale*0.065,pr=sale*0.04+0.30,ad=Math.min(sale*ads,ads?CAP:0);
+const base=l+tx+pr+ad,tax=base*vat,fees=base+tax;return {sale,tx,pr,ad,l,tax,fees,profit:sale-fees-c-sc};}
+function draw(){const p=v('price'),s=v('ship'),c=v('cost'),sc=v('shipcost'),l=v('list'),vat=v('vat')/100,ads=parseFloat(document.getElementById('ads').value),t=v('target');
+const r=calc(p,s,c,sc,l,vat,ads);const pct=r.sale?r.fees/r.sale*100:0;
+const rate=(0.065+0.04+ads)*(1+vat),fixed=(l+0.30)*(1+vat);let need=(t+c+sc+fixed)/(1-rate)-s;need=Math.max(0,Math.ceil(need*100)/100);
+document.getElementById('out').innerHTML=`<div class="result"><div class="kpis"><div class="kpi">Etsy fees<b>${e(r.fees)}</b></div><div class="kpi">Fees as % of sale<b>${pct.toFixed(1)}%</b></div><div class="kpi">Your profit<b>${e(r.profit)}</b></div><div class="kpi">Price for ${e(t)} profit<b>${e(need)}</b></div></div>
+<div class="tablewrap" style="margin-top:12px"><table><tr><th>Line</th><th>Amount</th></tr><tr><td>Buyer pays you (price + shipping)</td><td>${e(r.sale)}</td></tr><tr><td>Listing fee</td><td>−${e(r.l)}</td></tr><tr><td>Transaction fee (6.5%)</td><td>−${e(r.tx)}</td></tr><tr><td>Payment processing (4% + €0.30)</td><td>−${e(r.pr)}</td></tr>${ads?`<tr><td>Offsite Ads (${ads*100}%)</td><td>−${e(r.ad)}</td></tr>`:''}<tr><td>VAT on Etsy fees</td><td>−${e(r.tax)}</td></tr><tr><td>Your item and shipping costs</td><td>−${e(c+sc)}</td></tr><tr><td><b>Profit</b></td><td><b>${e(r.profit)}</b></td></tr></table></div></div>`;}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',draw));draw();
+window.__calc=calc;
+</script></main><footer>Sage and Sum · Spreadsheet templates for Excel and Google Sheets · Calculators give estimates for planning, not financial or tax advice.</footer></body></html>
