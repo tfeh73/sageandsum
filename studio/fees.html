@@ -1,0 +1,182 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Episode 3 (14 Dec 2026): "Where does a €10 Etsy sale go?" 100-coin eating simulation, receipt, price tag roll. -->
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+:root{--navy:#1F3A4D;--deep:#0c1c27;--sage:#7FA88F;--sage2:#a9d1b7;--ls:#E6F0EA;--cream:#F3EFE7;--red:#e0705f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.abs{position:absolute}.t{font-family:Anton;text-transform:uppercase;white-space:nowrap}.i{font-family:Inter;white-space:nowrap}
+canvas{position:absolute;left:0;top:0}
+#cam{position:absolute;inset:0;transform-origin:540px 860px}
+.word{display:inline-block}
+.chip{position:absolute;width:280px;height:150px;border-radius:30px;background:#fff;color:var(--navy);font:400 78px Anton;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(31,58,77,.25)}
+.sticker{position:absolute;background:#fff;color:var(--navy);border-radius:28px;padding:26px 40px;box-shadow:0 25px 60px rgba(0,0,0,.45);text-align:center}
+.rl{display:flex;justify-content:space-between;font:700 37px Inter;color:var(--cream);padding:7px 0;border-bottom:2px dashed rgba(230,240,234,.25)}
+.rl b{font:700 39px Mono}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="cam">
+ <!-- HOOK -->
+ <div id="h1" class="abs t" style="left:0;width:1080px;top:215px;text-align:center;font-size:118px;line-height:1.02;color:var(--navy)"><span class="word">You</span> <span class="word">sold</span> <span class="word">it</span> <span class="word">for</span><br><span class="word" style="color:#4f7d62">€10</span> <span class="word">on</span> <span class="word">Etsy.</span></div>
+ <div id="note" class="abs" style="left:190px;top:520px;width:700px;height:380px;border-radius:40px;background:linear-gradient(135deg,#a9d1b7,#7FA88F 55%,#5d8a70);box-shadow:0 40px 90px rgba(31,58,77,.35);overflow:hidden">
+   <div class="abs" style="inset:22px;border:5px solid rgba(255,255,255,.55);border-radius:26px"></div>
+   <div class="abs" style="left:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.18)"></div>
+   <div class="abs t" style="right:60px;top:40px;font-size:250px;line-height:1;color:#fff;text-shadow:0 8px 0 rgba(31,58,77,.25)">€10</div>
+   <div class="abs i" style="left:62px;bottom:52px;font-size:34px;font-weight:900;letter-spacing:8px;color:rgba(255,255,255,.9)">ONE SALE</div>
+ </div>
+ <div id="q1" class="abs i" style="left:0;width:1080px;top:990px;text-align:center;font-size:60px;font-weight:900;color:var(--navy)">How much do you keep?</div>
+ <div id="c1" class="chip" style="left:90px;top:1110px">€9.50</div>
+ <div id="c2" class="chip" style="left:400px;top:1110px">€8.15</div>
+ <div id="c3" class="chip" style="left:710px;top:1110px">€7.00</div>
+ <div id="gs" class="sticker t" style="left:330px;top:1300px;font-size:56px;background:var(--navy);color:var(--cream)">guess now ↓</div>
+
+ <!-- COINS -->
+ <div id="hud" class="abs" style="left:0;top:225px;width:1080px;text-align:center">
+   <div class="i" style="font-size:36px;font-weight:900;letter-spacing:12px;color:var(--sage2)">IN YOUR ACCOUNT</div>
+   <div id="cnt" style="font:700 128px Mono;color:#fff;line-height:1.15">€10.00</div>
+ </div>
+ <canvas id="coins" width="1080" height="1920"></canvas>
+ <div id="rc" class="abs" style="left:110px;top:1072px;width:860px"></div>
+ <div id="fee" class="sticker" style="left:150px;top:600px;width:780px"><div id="feeA" class="t" style="font-size:120px;line-height:1.05;color:var(--navy)">-€0.18</div><div id="feeB" class="i" style="font-size:46px;font-weight:900;margin-top:4px">listing fee</div></div>
+ <div id="wait" class="abs t" style="left:0;width:1080px;top:560px;text-align:center;font-size:250px;color:#fff;line-height:1">WAIT.</div>
+ <div id="pct" class="sticker t" style="left:250px;top:640px;width:580px;font-size:110px;background:var(--red);color:#fff">18.5% GONE</div>
+ <div id="fine" class="abs i" style="left:0;width:1080px;top:1418px;text-align:center;font-size:24px;font-weight:700;color:rgba(230,240,234,.7)">Etsy fees for a Dutch shop, digital item, no Offsite Ads (Dec 2026)</div>
+
+ <!-- PRICE -->
+ <div id="pr" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+   <div id="prT" class="abs i" style="left:0;width:1080px;top:250px;text-align:center;font-size:64px;font-weight:900;color:var(--navy);line-height:1.2">To really keep €10,<br>you charge…</div>
+   <div id="tag" class="abs" style="left:170px;top:560px;width:740px;height:420px;transform-origin:540px 40px">
+     <div class="abs" style="left:0;top:0;width:740px;height:420px;background:var(--cream);border-radius:60px 60px 60px 60px;box-shadow:0 40px 80px rgba(31,58,77,.35)"></div>
+     <div class="abs" style="left:350px;top:30px;width:40px;height:40px;border-radius:50%;background:var(--sage);box-shadow:inset 0 4px 8px rgba(0,0,0,.3)"></div>
+     <div id="price" class="abs" style="left:0;width:740px;top:120px;text-align:center;font:700 200px Mono;color:var(--navy)">€10.00</div>
+   </div>
+   <div id="keep" class="abs i" style="left:0;width:1080px;top:1050px;text-align:center;font-size:58px;font-weight:900;color:#fff">you keep €10.01 ✓</div>
+ </div>
+
+ <!-- LESSON + END -->
+ <div id="ls" class="abs t" style="left:0;width:1080px;top:520px;text-align:center;font-size:150px;line-height:1.05;color:var(--navy)"></div>
+ <div id="n20" class="abs" style="left:240px;top:620px;width:600px;height:330px;border-radius:36px;background:linear-gradient(135deg,#c9d9ee,#7f9cc0 60%,#5c7aa3);box-shadow:0 40px 90px rgba(31,58,77,.35)">
+   <div class="abs" style="inset:20px;border:5px solid rgba(255,255,255,.55);border-radius:24px"></div>
+   <div class="abs t" style="right:50px;top:30px;font-size:220px;line-height:1;color:#fff">€20</div></div>
+ <div id="q2" class="abs t" style="left:0;width:1080px;top:1010px;text-align:center;font-size:120px;color:var(--navy)">what's left?</div>
+</div>
+<div id="sign" class="abs i" style="left:0;width:1080px;top:1390px;text-align:center;font-size:30px;font-weight:700;color:var(--navy)"></div>
+<div id="wm" class="abs i" style="left:80px;top:160px;font-size:28px;font-weight:900;letter-spacing:3px">sage &amp; sum</div>
+<div id="flash" class="abs" style="inset:0;background:#fff;opacity:0"></div>
+<script>
+const C=window.CFG;const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const elastic=x=>{x=cl(x);return x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+function rnd(s){s=Math.sin(s*12.9898)*43758.5453;return s-Math.floor(s)}
+const S=(id,o)=>{const e=$(id);if(o.op!==undefined)e.style.opacity=o.op;if(o.tf!==undefined)e.style.transform=o.tf;if(o.f!==undefined)e.style.filter=o.f;return e};
+const eur=v=>'€'+v.toFixed(2);
+// fees: [start, duration, amount, colour, sticker text, label, receipt text]
+const F=[[C.f1,.5,.18,'#e9c46a','-€0.18','listing fee','Listing fee'],[C.f2,.9,.65,'#f4a261','-€0.65','6.5% transaction fee','Transaction 6.5%'],[C.f3,.9,.70,'#e76f51','-€0.70','4% + €0.30 processing','Processing 4% + €0.30'],[C.f4,.6,.3213,'#e0705f','-€0.32','21% VAT on the fees','VAT on fees 21%']];
+const removed=t=>F.reduce((s,f)=>s+f[2]*eo(lin(t,f[0],f[0]+f[1])),0);
+// receipt
+$('rc').innerHTML=F.map((f,i)=>`<div class="rl" id="r${i}"><span>${f[6]}</span><b style="color:${f[3]}">${f[4]}</b></div>`).join('')+`<div class="rl" id="r4" style="border:none;font-size:44px;font-weight:900"><span>You keep</span><b style="color:#c8f0d6;font-size:46px">€8.15</b></div>`;
+// coin done times
+const done=[];{let k=0;for(let t=C.f1;t<C.f4+1;t+=1/240){const r=removed(t)*10;while(k<100&&r>=k+1){done[k]=t;k++}}}
+const GX=255,GY=462,SP=63,RAD=27;
+function coinPos(i){return [GX+(i%10)*SP,GY+Math.floor(i/10)*SP]}
+function feeColorAt(k){let acc=0;for(const f of F){acc+=f[2]*10;if(k<acc)return f[3]}return '#e0705f'}
+function drawCoin(c,x,y,r,col,glow){const g=c.createLinearGradient(x-r,y-r,x+r,y+r);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle='rgba(31,58,77,.35)';c.lineWidth=3;c.beginPath();c.arc(x,y,r*.68,0,7);c.stroke();if(glow){c.fillStyle=`rgba(200,240,214,${glow})`;c.beginPath();c.arc(x,y,r,0,7);c.fill()}}
+function coins(t){const c=$('coins').getContext('2d');c.clearRect(0,0,1080,1920);
+  const vis=lin(t,C.dive+.25,C.dive+.6)*(1-lin(t,C.wipe,C.wipe+.3));if(vis<=0)return;c.globalAlpha=vis;
+  const r10=removed(t)*10;const lockG=t>=C.lock?.35*Math.exp(-(t-C.lock)*3):0;
+  for(let i=0;i<100;i++){const k=99-i;const [x0,y0]=coinPos(i);
+    const appear=back(lin(t,C.dive+.3+i*.006,C.dive+.55+i*.006));if(appear<=0)continue;
+    const bob=Math.sin(t*3+i*.7)*2;const frac=cl(r10-k);
+    if(frac<=0){drawCoin(c,x0,y0+bob,RAD*appear,['#f6f1e4','#cfc3a6'],lockG);continue}
+    if(frac<1){ // eaten wedge
+      c.save();c.beginPath();c.moveTo(x0,y0);c.arc(x0,y0,RAD,-Math.PI/2+frac*2*Math.PI,1.5*Math.PI);c.closePath();c.clip();drawCoin(c,x0,y0,RAD,['#f6f1e4','#cfc3a6'],lockG);c.restore();
+      c.strokeStyle=feeColorAt(k);c.lineWidth=4;c.beginPath();c.arc(x0,y0,RAD+5,-Math.PI/2,-Math.PI/2+frac*2*Math.PI);c.stroke();continue}
+    // flown
+    const tt=t-done[k];if(tt>1.2)continue;const vx=(rnd(i)-.5)*900,vy=-900-rnd(i+3)*700;
+    const x=x0+vx*tt,y=y0+vy*tt+1700*tt*tt;c.save();c.globalAlpha=vis*(1-cl(tt/1.1));c.translate(x,y);c.rotate(tt*8*(rnd(i+5)-.5));c.scale(Math.abs(Math.cos(tt*9)),1);
+    const col=feeColorAt(k);drawCoin(c,0,0,RAD,[col,col],0);c.restore()}
+  c.globalAlpha=1}
+function bg(t){const c=$('bg').getContext('2d');
+  // cream paper
+  c.fillStyle='#F3EFE7';c.fillRect(0,0,1080,1920);
+  for(let k=0;k<5;k++){const x=rnd(k)*1080,y=rnd(k+9)*1920+Math.sin(t*.5+k)*40;const r=c.createRadialGradient(x,y,0,x,y,420);r.addColorStop(0,'rgba(230,240,234,.9)');r.addColorStop(1,'rgba(230,240,234,0)');c.fillStyle=r;c.fillRect(0,0,1080,1920)}
+  // dive-through navy (grows from note centre)
+  const dv=eio(lin(t,C.dive,C.dive+.45));const out=eio(lin(t,C.wipe,C.wipe+.5));
+  if(dv>0&&out<1){c.save();c.beginPath();c.arc(540,710,dv*1400,0,7);c.fill();c.clip();
+    const g=c.createLinearGradient(0,0,0,1920);const red=lin(t,C.f4-1.6,C.f4-1.3)*(1-lin(t,C.lock-.2,C.lock+.3));
+    g.addColorStop(0,red>0?`rgb(${19+40*red},${41-10*red},${58-15*red})`:'#13293a');g.addColorStop(1,'#08141c');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+    c.strokeStyle='rgba(169,209,183,.07)';c.lineWidth=2;for(let y=(t*40)%90;y<1920;y+=90){c.beginPath();c.moveTo(0,y);c.lineTo(1080,y);c.stroke()}
+    c.restore()}
+  // sage circular wipe for price scene
+  if(out>0){c.save();c.beginPath();c.arc(540,300,out*2000,0,7);c.clip();const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#9cc4ab');g.addColorStop(1,'#6e9a80');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+    // rays
+    c.translate(540,770);c.rotate(t*.2);for(let k=0;k<16;k++){c.rotate(Math.PI/8);c.fillStyle='rgba(255,255,255,.06)';c.beginPath();c.moveTo(0,0);c.lineTo(1600,-160);c.lineTo(1600,160);c.fill()}c.restore()}
+  // whip to cream for lesson (slides in from right)
+  const wp=eio(lin(t,C.whip,C.whip+.35));if(wp>0){c.fillStyle='#F3EFE7';c.fillRect(1080*(1-wp),0,1080,1920)}
+  const vg=c.createRadialGradient(540,900,520,540,900,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.18)');c.fillStyle=vg;c.fillRect(0,0,1080,1920);
+}
+const lessonHTML='<span class="word">Price</span> <span class="word">for</span> <span class="word">what</span><br><span class="word">you</span> <span class="word" style="color:#4f7d62">keep.</span><br><span class="word" style="font-size:96px;color:rgba(31,58,77,.6)">not</span> <span class="word" style="font-size:96px;color:rgba(31,58,77,.6)">what</span> <span class="word" style="font-size:96px;color:rgba(31,58,77,.6)">you</span> <span class="word" style="font-size:96px;color:rgba(31,58,77,.6)">charge.</span>';
+$('ls').innerHTML=lessonHTML;
+function render(t){
+  // camera
+  let shake=0;for(const [h,s] of [[C.wait,26],[C.lock,14],[C.f2,6],[C.f3,6],[C.priceLock,12],[C.drop20,16]]){const k=t-h;if(k>=0&&k<.45)shake=Math.max(shake,s*(1-k/.45))}
+  let zoom=1+.03*eo(lin(t,0,2.2))+.05*lin(t,C.wait-.6,C.wait)*(1-lin(t,C.wait,C.wait+.2))+.06*Math.exp(-Math.max(0,t-C.lock)*5)*(t>=C.lock?1:0)+.04*lin(t,C.lesson,C.lesson+2);
+  const whipX=-1080*eio(lin(t,C.whip,C.whip+.35))*(t<C.whip+.36?1:0);
+  const sx=(rnd(Math.floor(t*30))-.5)*2*shake,sy=(rnd(Math.floor(t*30)+99)-.5)*2*shake;
+  $('cam').style.transform=`translate(${sx+whipX*(t<C.whip+.35?1:0)}px,${sy}px) scale(${zoom})`;
+  $('cam').style.filter=t>C.whip&&t<C.whip+.35?`blur(${12*Math.sin(Math.PI*lin(t,C.whip,C.whip+.35))}px)`:'none';
+  // ---- HOOK
+  const hookOut=t>=C.dive;const hv=t<C.dive+.5;
+  [...document.querySelectorAll('#h1 .word')].forEach((w,i)=>{const st=i*.05;const k=i<3?1:back(lin(t,st-.1,st+.18));w.style.transform=`translateY(${(1-k)*50}px) scale(${.5+.5*k})`;w.style.opacity=i<3?1:cl(lin(t,st-.1,st))});
+  const hOut=eio(lin(t,C.dive-.3,C.dive));S('h1',{op:hv?1-hOut:0,tf:`translateY(${-hOut*250}px)`});
+  const nIn=t<.0?0:1;const nk=back(lin(t,-.3,.3));const fl=Math.sin(t*2.2)*8;const dz=eio(lin(t,C.dive,C.dive+.5));
+  S('note',{op:hv?1:0,tf:`translateY(${(1-nk)*-500+fl*(1-dz)+dz*-10}px) rotate(${(1-nk)*-14-3*(1-dz)+Math.sin(t*1.7)*1.5*(1-dz)}deg) scale(${(.85+.15*nk)*(1+dz*6)})`,f:`blur(${dz*8}px)`});
+  $('note').style.opacity=hv?1-lin(t,C.dive+.3,C.dive+.5):0;
+  const qk=eo(lin(t,C.q,C.q+.3));S('q1',{op:hv?qk*(1-hOut):0,tf:`translateY(${(1-qk)*40}px)`});
+  ['c1','c2','c3'].forEach((id,i)=>{const s=C.q+.25+i*.12;const k=back(lin(t,s,s+.35));S(id,{op:hv?cl(k)*(1-hOut):0,tf:`translateY(${(1-k)*120+Math.sin(t*3+i)*5}px) rotate(${(i-1)*4}deg) scale(${.6+.4*k})`})});
+  const gk=elastic(lin(t,C.q+.9,C.q+1.6));S('gs',{op:hv?cl(gk*3)*(1-hOut):0,tf:`rotate(-5deg) scale(${gk})`});
+  // ---- COINS scene
+  const cv=lin(t,C.dive+.3,C.dive+.6)*(1-lin(t,C.wipe,C.wipe+.25));
+  const r=removed(t);const val=t>=C.lock?8.15:10-r;$('cnt').textContent=eur(Math.max(val,0)+(t>=C.lock?0:0));
+  const pulse=F.reduce((s,f)=>t>=f[0]&&t<f[0]+f[1]+.2?Math.max(s,.12*Math.sin(Math.PI*lin(t,f[0],f[0]+f[1]+.2))):s,0)+(t>=C.lock?.25*Math.exp(-(t-C.lock)*6):0);
+  S('hud',{op:cv,tf:`translateY(${(1-cv)*-60}px)`});$('cnt').style.transform=`scale(${1+pulse})`;$('cnt').style.color=t>=C.lock?'#c8f0d6':(pulse>0.02?'#ffd8cf':'#fff');
+  coins(t);
+  F.forEach((f,i)=>{const k=eo(lin(t,f[0]-.15,f[0]+.2));S('r'+i,{op:k*cv,tf:`translateX(${(1-k)*-120}px)`})});
+  const k4=back(lin(t,C.lock,C.lock+.35));S('r4',{op:cl(k4)*cv,tf:`scale(${.8+.2*k4})`});
+  // fee sticker: show around each fee start
+  let shown=false;F.forEach((f,i)=>{const s0=f[0]-.35,s1=f[0]+f[1]+.25;if(t>=s0&&t<s1){shown=true;const k=back(lin(t,s0,s0+.3)),o=1-eio(lin(t,s1-.25,s1));$('feeA').textContent=f[4];$('feeA').style.color=i==3?'#c0392b':'#1F3A4D';$('feeB').textContent=f[5];S('fee',{op:o,tf:`rotate(${[-4,3,-3,5][i]}deg) scale(${k*o+(1-o)*.8}) translateY(${[-40,30,-20,10][i]}px)`})}});if(!shown)S('fee',{op:0});
+  const wk=back(lin(t,C.wait,C.wait+.25)),wo=1-eio(lin(t,C.wait+.9,C.wait+1.15));S('wait',{op:t>=C.wait?cl(wk)*wo:0,tf:`scale(${(1.6-.6*wk)}) rotate(${-6+Math.sin(t*20)*1.5}deg)`});
+  const pk=back(lin(t,C.pct,C.pct+.3)),po=1-eio(lin(t,C.wipe-.2,C.wipe));S('pct',{op:t>=C.pct?cl(pk)*po:0,tf:`rotate(-6deg) scale(${pk})`});
+  S('fine',{op:cv});
+  // ---- PRICE scene
+  const prv=lin(t,C.wipe+.2,C.wipe+.45)*(1-lin(t,C.whip,C.whip+.2));S('pr',{op:prv});
+  const tT=eo(lin(t,C.wipe+.2,C.wipe+.5));S('prT',{tf:`translateY(${(1-tT)*-60}px)`});
+  const sw=lin(t,C.wipe+.3,C.wipe+2.5);const ang=Math.sin(sw*14)*22*Math.exp(-sw*4)*(sw>0?1:0);const tin=eo(lin(t,C.wipe+.25,C.wipe+.7));
+  $('tag').style.transform=`translateY(${(1-tin)*-900}px) rotate(${ang+(t>=C.priceLock?Math.sin((t-C.priceLock)*18)*4*Math.exp(-(t-C.priceLock)*5):0)}deg)`;
+  const roll=eio(lin(t,C.roll,C.priceLock));let pv=10+2.13*roll;
+  if(t<C.priceLock&&t>=C.roll){pv=Math.floor(pv*100)/100}$('price').textContent=eur(t>=C.priceLock?12.13:pv);
+  $('price').style.color=t>=C.priceLock?'#4f7d62':'#1F3A4D';$('price').style.transform=`scale(${1+(t>=C.priceLock?.15*Math.exp(-(t-C.priceLock)*6):0)})`;
+  const kk=back(lin(t,C.priceLock+.15,C.priceLock+.45));S('keep',{op:cl(kk),tf:`scale(${.7+.3*kk})`});
+  // ---- LESSON
+  const lsOut=eio(lin(t,C.end-.3,C.end));
+  [...document.querySelectorAll('#ls .word')].forEach((w,i)=>{const s=C.lesson+[0,.12,.24,.5,.62,1.1,1.2,1.3,1.4][i];const k=back(lin(t,s,s+.28));w.style.opacity=cl(k);w.style.transform=`translateY(${(1-k)*60}px) scale(${.6+.4*k})`});
+  S('ls',{op:t>=C.lesson-.1?1-lsOut:0,tf:`translateY(${-lsOut*300}px)`});
+  // ---- END loop
+  const dk=back(lin(t,C.drop20,C.drop20+.4));S('n20',{op:t>=C.drop20-.2?1:0,tf:`translateY(${(1-dk)*-1100+Math.sin(t*2.2)*8}px) rotate(${(1-dk)*14-3}deg)`});
+  const q2=elastic(lin(t,C.drop20+.5,C.drop20+1.2));S('q2',{op:t>=C.drop20+.5?1:0,tf:`scale(${q2})`});
+  // sign + watermark
+  const sgn=t>=C.end?'just maths, not financial advice · free calculators: tfeh73.github.io/sageandsum':(t>=C.wipe+.3&&t<C.whip?'more free money calculators: tfeh73.github.io/sageandsum':'');
+  $('sign').textContent=sgn;$('sign').style.opacity=sgn?1:0;$('sign').style.color=t>=C.whip?'#1F3A4D':'#fff';$('sign').style.fontSize=t>=C.end?'26px':'30px';
+  const dark=(t>=C.dive+.3&&t<C.wipe+.2);$('wm').style.color=dark?'rgba(230,240,234,.55)':(t>=C.wipe+.2&&t<C.whip?'rgba(255,255,255,.7)':'rgba(31,58,77,.55)');
+  let fla=0;for(const [h,a] of [[C.wait,.7],[C.lock,.6],[C.priceLock,.4]])if(t>=h)fla=Math.max(fla,a*Math.exp(-(t-h)*9));$("flash").style.opacity=fla;
+  $('flash').style.background=t>=C.wait&&t<C.wait+.6?'#ffb3a7':'#fff';
+  bg(t);
+}
+window.render=render;
+</script></body></html>
