@@ -12,3 +12,7 @@ Make a video:
   5. mux + loudnorm I=-14. Keep a 1080p master; for Chrome upload make a 720p two-pass copy under 2 MB.
 penny.html is the first episode ("1 cent doubled vs 1 million"): copy it as a starting point for new concepts,
 but change the visual style each time (layout, palette use, transitions, metaphor).
+
+Episode 4 (15 Dec 2026): coffee.html + coffee_cfg.py + vo_coffee.py + audio_coffee.py, "How tall is your coffee habit?".
+All-canvas storybook world, one continuous log zoom-out along a tower of cups (stops in coffee_cfg.py), cup character,
+cut-a-bill scene, 260 vs 1 split. Order: coffee_cfg.py, vo_coffee.py (writes vo/N.wav), audio_coffee.py (audio.wav), render.js.
