@@ -16,3 +16,7 @@ but change the visual style each time (layout, palette use, transitions, metapho
 Episode 4 (15 Dec 2026): coffee.html + coffee_cfg.py + vo_coffee.py + audio_coffee.py, "How tall is your coffee habit?".
 All-canvas storybook world, one continuous log zoom-out along a tower of cups (stops in coffee_cfg.py), cup character,
 cut-a-bill scene, 260 vs 1 split. Order: coffee_cfg.py, vo_coffee.py (writes vo/N.wav), audio_coffee.py (audio.wav), render.js.
+
+Episode 5 (16 Dec 2026): game.html + game_cfg.py + vo_game.py + audio_game.py, "Your salary is a video game". Pixel-art side-scroller
+(world drawn at 135x240, scaled x8; Press Start 2P font: npm i @fontsource/press-start-2p), wallet hero with a 2,500 HP bar, game over on day 24,
+retry with savings first and a daily limit. Chiptune soundtrack in code. Order: vo_game.py, game_cfg.py, audio_game.py, render.js.
