@@ -20,3 +20,7 @@ cut-a-bill scene, 260 vs 1 split. Order: coffee_cfg.py, vo_coffee.py (writes vo/
 Episode 5 (16 Dec 2026): game.html + game_cfg.py + vo_game.py + audio_game.py, "Your salary is a video game". Pixel-art side-scroller
 (world drawn at 135x240, scaled x8; Press Start 2P font: npm i @fontsource/press-start-2p), wallet hero with a 2,500 HP bar, game over on day 24,
 retry with savings first and a daily limit. Chiptune soundtrack in code. Order: vo_game.py, game_cfg.py, audio_game.py, render.js.
+
+Episode 6 (17 Dec 2026): bath.html + bath_cfg.py + vo_bath.py + audio_bath.py, "1 bottle a day did this". Retro pink bathroom cutaway: 365 water
+bottles fill a bath, rubber duck character, empties pile up, overflow, tap costs EUR 0.50, refill. Opens on the flooded result, then rewinds to day 1.
+Order: vo_bath.py, bath_cfg.py, audio_bath.py, render.js. Voice bm_george, lang en-gb. 1080p two-pass at 900k is about 3.6 MB and uploads fine.

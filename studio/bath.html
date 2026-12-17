@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Episode 6 (17 Dec 2026): "One bottle a day vs one bathtub". Retro pink bathroom cutaway, rising water, rubber duck character, 365 empties piling up, overflow, tap twist. -->
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}.p{position:absolute;opacity:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<i class="p" style="font-family:Anton">a€</i><i class="p" style="font:700 9px Inter">a€</i><i class="p" style="font:900 9px Inter">a€</i>
+<script>
+const C=window.CFG,c=document.getElementById('c').getContext('2d');
+const NAVY='#1F3A4D',PINK='#f6c3b9',PINK2='#efaea3',CORAL='#e2604a',YEL='#ffc93c',WAT='#49b3cf',WAT2='#2d8fb0',GLA='#cfeaf2';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lin=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-cl(x),3),ei=x=>Math.pow(cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const a=1.9;return 1+(a+1)*Math.pow(x-1,3)+a*Math.pow(x-1,2)};
+const rnd=s=>{s=Math.sin(s*12.9898)*43758.5453;return s-Math.floor(s)};
+function rr(x,y,w,h,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function txt(s,x,y,size,o={}){const {font='Anton',col=NAVY,al='center',rot=0,sc=1,op=1,stroke,sw=14,wt=''}=o;if(op<=0||sc<=0)return;c.save();c.globalAlpha*=op;c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.font=`${wt} ${size}px ${font}`;c.textAlign=al;c.textBaseline='middle';if(stroke){c.lineJoin='round';c.strokeStyle=stroke;c.lineWidth=sw;c.strokeText(s,0,0)}c.fillStyle=col;c.fillText(s,0,0);c.restore()}
+const sticker=(s,x,y,size,t,t0,t1,o={})=>{if(t<t0||t>t1)return;const k=back(lin(t,t0,t0+.28)),q=1-eio(lin(t,t1-.2,t1));c.save();c.translate(x,y);c.rotate((o.rot||0)+Math.sin(t*3)*.008);c.scale(k*q,k*q);c.font=`${size}px Anton`;const w=c.measureText(s).width+70,h=size*1.35;c.shadowColor='rgba(20,40,55,.35)';c.shadowBlur=40;c.shadowOffsetY=16;rr(-w/2,-h/2,w,h,h*.22,o.bg||'#fff');c.shadowColor='transparent';txt(s,0,size*.03,size,{col:o.col||NAVY});c.restore()};
+// ---------- maths: 0.5 l a day, full bath 142.4 l (CBS 2021 average per bath), EUR 1.50 a bottle
+const FULL=142.4;const seq=C.days;
+function day(t){if(t<=seq[0][0])return 1;for(let i=1;i<seq.length;i++)if(t<seq[i][0]){const a=seq[i-1],b=seq[i];return mix(a[1],b[1],lin(t,a[0],b[0]))}return 365}
+// time on which day d lands
+const TD=[];for(let d=1;d<=365;d++){if(d===1){TD[d]=C.days[0][0]-.1;continue}for(let i=1;i<seq.length;i++)if(d<=seq[i][1]&&d>seq[i-1][1]){const a=seq[i-1],b=seq[i];TD[d]=mix(a[0],b[0],(d-a[1])/(b[1]-a[1]));break}}
+const MD=[31,28,31,30,31,30,31,31,30,31,30,31],MN='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+const date=d=>{let m=0;while(d>MD[m]){d-=MD[m];m++}return [d,MN[m]]};
+// ---------- bottle, unit length h, neck up, centre at 0,0
+function bottle(h,o={}){const w=h*.34;c.save();c.fillStyle=o.col||'rgba(190,229,240,.92)';c.strokeStyle='rgba(31,58,77,.55)';c.lineWidth=h*.02;
+ c.beginPath();c.moveTo(-w*.22,-h*.43);c.lineTo(w*.22,-h*.43);c.lineTo(w*.22,-h*.36);c.quadraticCurveTo(w*.5,-h*.28,w*.5,-h*.16);c.lineTo(w*.5,h*.44);c.quadraticCurveTo(w*.5,h*.5,w*.38,h*.5);c.lineTo(-w*.38,h*.5);c.quadraticCurveTo(-w*.5,h*.5,-w*.5,h*.44);c.lineTo(-w*.5,-h*.16);c.quadraticCurveTo(-w*.5,-h*.28,-w*.22,-h*.36);c.closePath();c.fill();if(h>40)c.stroke();
+ if(o.fill){c.save();c.clip();c.rotate(-(o.ang||0));const L=mix(h*.5,-h*.36,o.fill);c.fillStyle=WAT;c.fillRect(-h,o.ang?mix(h*.32,-h*.25,o.fill):L,2*h,2*h);c.restore()}
+ c.fillStyle=o.lab||CORAL;c.fillRect(-w*.5,-h*.08,w,h*.26);if(h>80){c.fillStyle='#fff';c.beginPath();c.moveTo(0,-h*.04);c.quadraticCurveTo(h*.07,h*.05,h*.055,h*.09);c.arc(0,h*.09,h*.055,0,Math.PI);c.quadraticCurveTo(-h*.07,h*.05,0,-h*.04);c.fill()}
+ if(o.cap!==false){c.fillStyle=NAVY;c.fillRect(-w*.26,-h*.5,w*.52,h*.085)}
+ if(h>40){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(-w*.36,-h*.2,w*.1,h*.6)}c.restore()}
+// ---------- duck, body width about 1.5*s, base at 0,0
+function duck(s,o={}){const m=o.mood||'calm',t=o.t||0;c.save();c.rotate(o.rot||0);const sq=o.sq||1;c.scale(1/Math.sqrt(sq),sq);
+ c.fillStyle='#f2a91f';c.beginPath();c.moveTo(-s*.72,-s*.55);c.quadraticCurveTo(-s*1.05,-s*.95,-s*.95,-s*.98);c.quadraticCurveTo(-s*.6,-s*.8,-s*.4,-s*.6);c.fill();
+ c.fillStyle=YEL;c.beginPath();c.ellipse(0,-s*.4,s*.8,s*.42,0,0,7);c.fill();c.beginPath();c.arc(s*.36,-s*1.02,s*.44,0,7);c.fill();c.beginPath();c.ellipse(s*.25,-s*.65,s*.4,s*.3,0,0,7);c.fill();
+ c.fillStyle='#f2a91f';c.beginPath();c.ellipse(-s*.22,-s*.45+Math.sin(t*(m==='panic'?26:3))*s*(m==='panic'?.1:.015),s*.36,s*.2,-.2+(m==='panic'?Math.sin(t*26)*.4:0),0,7);c.fill();
+ // beak
+ c.fillStyle=CORAL;const op=m==='panic'?s*.13:m==='happy'?s*.07:0;c.beginPath();c.ellipse(s*.82,-s*.98-op*.4,s*.22,s*.085,-.08,0,7);c.fill();c.fillStyle='#c44a36';c.beginPath();c.ellipse(s*.79,-s*.89+op*.6,s*.17,s*.06,.1,0,7);c.fill();
+ // eye
+ const ex=s*.47,ey=-s*1.12;
+ if(m==='cool'){c.fillStyle=NAVY;c.beginPath();c.roundRect(s*.2,ey-s*.11,s*.26,s*.2,s*.05);c.roundRect(s*.52,ey-s*.11,s*.24,s*.2,s*.05);c.fill();c.fillRect(-s*.02,ey-s*.11,s*.78,s*.045);c.fillStyle='rgba(255,255,255,.5)';c.fillRect(s*.25,ey-s*.06,s*.08,s*.03);c.fillRect(s*.57,ey-s*.06,s*.08,s*.03)}
+ else if(m==='panic'){c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,s*.16,0,7);c.fill();c.fillStyle=NAVY;c.beginPath();c.arc(ex+s*.05,ey+Math.sin(t*9)*s*.03,s*.06,0,7);c.fill()}
+ else{const bl=(t%2.6)>2.45?.12:1;c.fillStyle='#fff';c.beginPath();c.ellipse(ex,ey,s*.11,s*.13*bl,0,0,7);c.fill();c.fillStyle=NAVY;c.beginPath();c.ellipse(ex+s*.03+(o.look||0)*s*.04,ey+(o.up?-s*.04:0),s*.065,s*.08*bl,0,0,7);c.fill();if(m==='calm'){c.strokeStyle=NAVY;c.lineWidth=s*.035;c.lineCap='round';c.beginPath();c.moveTo(ex-s*.13,ey-s*.13);c.lineTo(ex+s*.14,ey-s*.12);c.stroke()}}
+ if(o.towel){c.fillStyle='#fff';c.beginPath();c.ellipse(s*.32,-s*1.36,s*.42,s*.2,-.1,0,7);c.fill();c.beginPath();c.ellipse(s*.2,-s*1.52,s*.26,s*.17,-.5,0,7);c.fill();c.strokeStyle='#e3d9d3';c.lineWidth=s*.03;c.beginPath();c.moveTo(0,-s*1.36);c.quadraticCurveTo(s*.3,-s*1.5,s*.6,-s*1.38);c.stroke()}
+ c.restore()}
+// ---------- bath: water fraction f
+const BX=150,BW=780,TOP=770,BOT=1150;
+function wave(x,t,a){return Math.sin(x*.016+t*4)*a+Math.sin(x*.031-t*5.3)*a*.5}
+function bathBack(){c.fillStyle='#fdf6f1';c.beginPath();c.roundRect(BX-30,TOP-14,BW+60,BOT-TOP+50,[20,20,120,120]);c.fill();c.fillStyle='#f0ded5';c.beginPath();c.roundRect(BX,TOP,BW,BOT-TOP,[8,8,90,90]);c.fill();
+ for(const x of [BX+70,BX+BW-120]){c.fillStyle='#e7a93d';c.beginPath();c.ellipse(x+25,BOT+62,34,36,0,0,7);c.fill()}}
+function bathWater(f,t,a,front){if(f<=0)return;const y=BOT-(BOT-TOP)*Math.min(f,1);c.save();c.beginPath();c.roundRect(BX,TOP-30,BW,BOT-TOP+30,[8,8,90,90]);c.clip();
+ c.globalAlpha=front?.62:1;c.fillStyle=front?WAT:WAT2;c.beginPath();c.moveTo(BX,BOT+10);for(let x=BX;x<=BX+BW;x+=12)c.lineTo(x,y+(front?0:-7)+wave(x+(front?0:60),t,a));c.lineTo(BX+BW,BOT+10);c.fill();
+ if(front){c.globalAlpha=.9;c.strokeStyle='#d8f3fa';c.lineWidth=6;c.beginPath();for(let x=BX;x<=BX+BW;x+=12)c.lineTo(x,y+wave(x,t,a));c.stroke();c.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<26;i++){const u=(t*.5+rnd(i))%1,by=mix(BOT-10,y+12,u);if(by>y+10){c.beginPath();c.arc(BX+40+rnd(i+40)*(BW-80),by,3+rnd(i+9)*6,0,7);c.fill()}}}
+ c.restore()}
+function bathFront(){c.fillStyle='#fff';c.beginPath();c.roundRect(BX-48,TOP-26,64,30,15);c.roundRect(BX+BW-16,TOP-26,64,30,15);c.fill();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=16;c.beginPath();c.roundRect(BX-8,TOP-4,BW+16,BOT-TOP+22,[8,8,98,98]);c.stroke()}
+function measure(){for(let i=1;i<4;i++){const y=BOT-(BOT-TOP)*i/4;c.fillStyle='rgba(31,58,77,.4)';c.fillRect(BX+12,y-2,i==2?44:28,5)}}
+function tiles(){c.fillStyle=PINK;c.fillRect(-1500,-1500,4200,2740);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=6;c.beginPath();for(let x=-1500;x<2700;x+=120){c.moveTo(x,-1500);c.lineTo(x,1240)}for(let y=-1480;y<1240;y+=120){c.moveTo(-1500,y);c.lineTo(2700,y)}c.stroke();
+ for(let i=0;i<40;i++){const x=-1500+Math.floor(rnd(i)*35)*120,y=-1480+Math.floor(rnd(i+50)*22)*120;c.fillStyle=PINK2;c.globalAlpha=.55;c.fillRect(x+4,y+4,112,112);c.globalAlpha=1}
+ c.fillStyle=CORAL;c.fillRect(-1500,1180,4200,64);
+ for(let r=0;r<12;r++)for(let k=-13;k<24;k++){c.fillStyle=(r+k)%2?'#fff6ee':'#2a4a5e';c.fillRect(k*120,1240+r*70,121,71)}
+ c.fillStyle='rgba(31,58,77,.12)';c.beginPath();c.ellipse(540,1246,480,26,0,0,7);c.fill()}
+// pile spots for the empties (front of the room)
+const PILE=[];for(let i=0;i<365;i++){const row=Math.floor(i/20),k=i%20;PILE.push([10+((k*7)%20)*56+(row%2?28:0)+(rnd(i)-.5)*14,1640-row*18-(rnd(i+3))*7,(rnd(i+7)-.5)*.5+Math.PI/2*(rnd(i+8)>.5?1:-1)])}
+const pourX=d=>300+rnd(d*3)*520;
+function rain(t,flood){ // falling, pouring, tossed bottles
+ for(let d=2;d<=365;d++){const a=t-(TD[d]-.42);if(a<0)break;const P=PILE[d-1];
+  if(a>1.05){const bob=flood>0?Math.sin(t*3+d)*6:0;const fy=flood>0?Math.min(P[1],mix(1700,1340,flood)+(d%9)*26):P[1];c.save();c.translate(P[0]+(flood>0?Math.sin(t*1.3+d)*10*flood:0),fy+bob);c.rotate(P[2]+(flood?Math.sin(t*2+d)*.15*flood:0));bottle(62,{cap:false});c.restore();continue}
+  const x=pourX(d),sd=rnd(d)>.5?1:-1;let bx,by,an,h=150,fl=1;
+  if(a<.42){const k=a/.42;bx=x+sd*mix(760,70,eo(k));by=mix(560,690,eo(k));an=-sd*mix(0,1.9,ei(k))}
+  else if(a<.7){const k=(a-.42)/.28;bx=x+sd*70;by=690;an=-sd*1.95;fl=1-k;c.fillStyle=WAT;c.globalAlpha=.85;const yb=BOT-(BOT-TOP)*Math.min(1,day(t)*.5/FULL);c.fillRect(x-7,708,14,Math.max(0,yb-708));c.globalAlpha=1}
+  else{const k=(a-.7)/.35;bx=mix(x+sd*70,P[0],k);by=mix(690,P[1],k)-Math.sin(k*Math.PI)*170;an=mix(-sd*1.95,P[2]+sd*6.28,k);h=mix(150,62,k);fl=0}
+  c.save();c.translate(bx,by);c.rotate(an);bottle(h,{fill:fl,ang:an,cap:false});c.restore()}}
+function calendar(x,y,s,d,t){const [n,m]=date(d);c.save();c.translate(x,y);c.rotate(-.05);c.scale(s,s);c.shadowColor='rgba(20,40,55,.3)';c.shadowBlur=26;c.shadowOffsetY=12;rr(-105,-110,210,230,20,'#fff');c.shadowColor='transparent';c.fillStyle=CORAL;c.beginPath();c.roundRect(-105,-110,210,72,[20,20,0,0]);c.fill();txt(m,0,-71,50,{col:'#fff'});txt(''+n,0,42,132,{});for(const q of [-55,55])rr(q-6,-128,12,36,6,NAVY);c.restore()}
+// ---------- camera keys: t, x, y (world point shown at 540,900), zoom
+const CAM=[[0,560,985,1.55],[1.7,560,960,1.62],[3.3,560,940,1.6],[3.9,520,960,1.22],[6.6,520,970,1.3],[7.4,540,930,1.12],[8.8,540,930,1.14],[9.8,540,935,1],[12.4,540,905,1.04],[12.62,540,860,1.16],[13.25,540,870,1.14],[14.2,540,960,.94],[19.6,540,975,.9]];
+function cam(t){let a=CAM[0],b=CAM[0];for(let i=1;i<CAM.length;i++){if(t<CAM[i][0]){a=CAM[i-1];b=CAM[i];break}a=b=CAM[i]}const k=a===b?0:eio(lin(t,a[0],b[0]));return [1,2,3].map(i=>mix(a[i],b[i],k))}
+function room(t){const d=Math.floor(day(t)+.0001);let L=d*.5;if(t<C.days[0][0])L=.5*lin(t,0,2.6);const f=L/FULL;const fl=eio(lin(t,C.flood+.1,C.flood+2.2));const [x,y,z]=cam(t);
+ c.save();c.translate(540,900);c.scale(z,z);c.translate(-x,-y);tiles();
+ bathBack();measure();bathWater(f,t,f>.03?6+(t>10&&t<13.3?5:0)+fl*8:1,false);
+ const wy=BOT-(BOT-TOP)*Math.min(f,1);const draft=20,float=f>.08;
+ // duck
+ let dx=470+Math.sin(t*.9)*(float?60*Math.min(1,f*3):0),dy=float?wy+draft+wave(470,t,6):BOT-4,ds=float?78:78,mood='calm',rot=float?Math.sin(t*2.4)*.08:0;
+ if(t<3.4)mood='calm';if(t>12.6)mood='panic';else if(t>10.6&&f>.5)mood='happy';
+ if(!(t>C.flood+.5))(c.save(),c.translate(dx,dy),duck(ds,{mood,t,rot,up:t<3.4,look:Math.sin(t*2)}),c.restore());
+ bathWater(f,t,f>.03?6+(t>10&&t<13.3?5:0)+fl*8:1,true);bathFront();
+ // overflow sheets
+ if(t>C.flood){const g=eo(lin(t,C.flood,C.flood+.5));for(const s of [-1,1]){c.fillStyle=WAT;c.globalAlpha=.8;c.beginPath();const ex=s<0?BX-10:BX+BW+10;c.moveTo(ex-s*80,TOP-18);c.quadraticCurveTo(ex+s*50,TOP-40,ex+s*70,TOP+40);for(let i=0;i<=10;i++){const yy=mix(TOP+40,mix(TOP+40,1560,g),i/10);c.lineTo(ex+s*(78+Math.sin(i*1.7+t*16)*10),yy)}for(let i=10;i>=0;i--){const yy=mix(TOP+40,mix(TOP+40,1560,g),i/10);c.lineTo(ex+s*(10+Math.sin(i*2.1+t*14)*8),yy)}c.closePath();c.fill();c.globalAlpha=1}}
+ rain(t,fl);
+ // hook bottle: giant, pours on the duck from frame 1
+ if(t<3.75){const u=eio(lin(t,3.25,3.7)),h=430;const px=700+u*700,py=745-u*200;const str=1-lin(t,2.7,3.0);if(str>0){c.fillStyle=WAT;c.globalAlpha=.85;const yb=dy-110;c.beginPath();c.moveTo(503,765);c.lineTo(527,765);c.lineTo(527+Math.sin(t*30)*3,yb);c.lineTo(495+Math.sin(t*26)*3,yb);c.fill();for(let i=0;i<14;i++){const q=(t*2.2+rnd(i))%1,s=rnd(i+5)-.5;c.beginPath();c.arc(511+s*260*q,yb+10-70*Math.sin(q*3.14)+q*q*110,4+rnd(i+2)*7,0,7);c.fill()}c.globalAlpha=1}
+  c.save();c.translate(px,py);c.rotate(-1.75+Math.sin(t*5)*.015);bottle(h,{fill:.9*(1-lin(t,0,2.9)),ang:-1.75,cap:false});c.restore()}
+ // flood water over the pile, duck surfing on it
+ if(fl>0){const y0=mix(1760,1330,fl);c.fillStyle=WAT;c.globalAlpha=.72;c.beginPath();c.moveTo(-600,2400);for(let x=-600;x<=1700;x+=20)c.lineTo(x,y0+wave(x*.7,t,15));c.lineTo(1700,2400);c.fill();c.globalAlpha=.9;c.strokeStyle='#d8f3fa';c.lineWidth=8;c.beginPath();for(let x=-600;x<=1700;x+=20)c.lineTo(x,y0+wave(x*.7,t,15));c.stroke();c.globalAlpha=1;
+  if(t>C.flood+.5){const k=lin(t,C.flood+.5,C.flood+1.5);const sx=mix(470,820,eio(k))-lin(t,15.2,19.3)*420,sy=k<1?mix(TOP+10,y0+26,ei(k))-Math.sin(k*Math.PI)*330:y0+26+wave(sx*.7,t,15);c.save();c.translate(sx,sy);duck(96,{mood:t>15.6?'cool':'panic',t,rot:k<1?k*6.283:Math.sin(t*3)*.14});c.restore()}}
+ c.restore();return {d,L,f}}
+const eur=v=>'€'+v.toFixed(2);
+function hud(t,w){const a=lin(t,C.days[0][0],C.days[0][0]+.25)*(1-lin(t,C.lock-.15,C.lock));if(a<=0)return;c.save();c.globalAlpha=a;calendar(225,320,1.12,w.d,t);const p=t>C.full&&t<C.full+1?1+.2*Math.exp(-(t-C.full)*5):1;
+ txt(`${w.d} ${w.d===1?'BOTTLE':'BOTTLES'}`,390,255,92,{al:'left',stroke:'#fff',sw:14});txt(eur(w.d*1.5),390,385,132,{al:'left',col:'#b8402c',sc:p,stroke:'#fff',sw:16});c.restore()}
+// ---------- tap comparison
+function mini(yy,f,t,m,extra,z=.74){c.save();c.translate(540,yy);c.scale(z,z);c.translate(-540,-960);bathBack();bathWater(f,t,5,false);c.save();const wy=BOT-(BOT-TOP)*Math.min(1,f);c.translate(530,f>.08?wy+22+wave(530,t,5):BOT-4);if(m)duck(86,{mood:m,t,rot:f>.08?Math.sin(t*3)*.08:0,up:m==='calm'});c.restore();bathWater(f,t,5,true);bathFront();extra&&extra();c.restore()}
+function tapShape(x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle='#c9d4da';c.beginPath();c.roundRect(-40,-30,300,52,14);c.fill();c.beginPath();c.roundRect(-40,-30,56,92,[26,4,10,10]);c.fill();c.fillStyle='#aebcc4';c.fillRect(-40,50,56,14);c.fillRect(150,-64,20,40);rr(112,-84,96,26,13,CORAL);c.restore()}
+function split(t){const k=eio(lin(t,C.split,C.split+.4));if(k<=0)return;c.save();c.save();c.translate(-1080*(1-k),0);c.beginPath();c.rect(0,0,1080,815);c.clip();c.fillStyle='#e8806c';c.fillRect(0,0,1080,815);for(let i=0;i<40;i++){c.save();c.globalAlpha=.28;c.translate((i*173)%1120-10,((i*97+t*90)%960)-60);c.rotate(i+t*.6);bottle(120,{cap:false});c.restore()}mini(625,1,t,null);txt('365 BOTTLES',80,200,62,{al:'left',col:'#fff'});txt('€547.50',80,352,165,{al:'left',col:'#fff',stroke:'#8f2f1f',sw:18});c.restore();
+ c.save();c.translate(1080*(1-k),0);c.beginPath();c.rect(0,815,1080,1105);c.clip();c.fillStyle='#8fcfc0';c.fillRect(0,815,1080,1105);c.save();c.translate(540,1300);c.rotate(t*.15);c.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<16;i++){c.rotate(Math.PI/8);c.beginPath();c.moveTo(0,0);c.lineTo(1500,-130);c.lineTo(1500,130);c.fill()}c.restore();
+ const f=eio(lin(t,C.tap,C.tapfull));mini(1262,f,t,f>=1?'cool':'calm',()=>{if(t>C.tap-.1&&t<C.tapfull+.15){c.fillStyle=WAT;c.globalAlpha=.9;const y1=BOT-(BOT-TOP)*f;c.fillRect(706-22,655,44,y1-655);c.globalAlpha=1}tapShape(718,600,1.15)},.66);
+ const lk=t>=C.lock2,p=lk?1+.35*Math.exp(-(t-C.lock2)*6):1;txt('THE TAP',80,888,62,{al:'left'});txt(lk?'€0.50':'€?',80,1040,lk?185:165,{al:'left',col:lk?'#0f6b4f':NAVY,stroke:'#fff',sw:18,sc:p});c.restore();c.restore()}
+function refill(t){const k=eio(lin(t,C.refill,C.refill+.4));if(k<=0)return;c.save();c.beginPath();c.arc(700,1150,k*1500,0,7);c.clip();c.fillStyle='#c7b5ea';c.fillRect(0,0,1080,1920);for(let i=0;i<60;i++){c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.arc((i%8)*154+((Math.floor(i/8)%2)*77),Math.floor(i/8)*240+((t*60)%240)-60,17,0,7);c.fill()}
+ const fl=lin(t,C.refill+.9,C.refill+2.1),bb=back(lin(t,C.refill+.15,C.refill+.5));
+ tapShape(566,650,1.5);if(t>C.refill+.75&&t<C.refill+2.2){c.fillStyle=WAT;c.fillRect(530,745,40,110)}
+ c.save();c.translate(540,1430);const j=1+Math.sin(t*9)*.015;c.scale(bb/j,bb*j);
+ rr(-165,-560,330,560,60,NAVY);c.save();c.beginPath();c.roundRect(-140,-535,280,510,44);c.clip();c.fillStyle='#31566d';c.fillRect(-165,-560,330,560);c.fillStyle=WAT;c.beginPath();c.moveTo(-200,10);const yy=mix(0,-500,fl);for(let x=-200;x<=200;x+=10)c.lineTo(x,yy+wave(x*2,t,6));c.lineTo(200,10);c.fill();c.restore();rr(-110,-612,220,62,16,'#c9d4da');
+ for(const s of [-1,1]){c.fillStyle='#fff';c.beginPath();c.arc(s*56,-330,34,0,7);c.fill();c.fillStyle=NAVY;c.beginPath();c.arc(s*56,-336-fl*6,17,0,7);c.fill()}c.strokeStyle='#fff';c.lineWidth=13;c.lineCap='round';c.beginPath();c.arc(0,-285,44,.3,2.84);c.stroke();c.restore();
+ const dk=lin(t,C.refill+.5,C.refill+1);c.save();c.translate(mix(1250,850,eo(dk)),1430-Math.abs(Math.sin(dk*6.28))*130);duck(112,{mood:'cool',t});c.restore();
+ txt('BUY IT ONCE.',540,235,145,{sc:back(lin(t,C.refill+.3,C.refill+.6))});txt('REFILL IT.',540,402,160,{col:'#b8402c',sc:back(lin(t,C.refill+1.45,C.refill+1.75))});c.restore()}
+function home(t){const k=eio(lin(t,C.home,C.home+.4));if(k<=0)return;const e=lin(t,C.T0-.55,C.T0);c.save();c.beginPath();c.rect(0,1920*(1-k),1080,1920);c.clip();c.save();c.translate(540,900);c.scale(1.55,1.55);c.translate(-560,-985);tiles();bathBack();measure();c.save();c.translate(470,BOT-4);const j=Math.abs(Math.sin((t-C.home)*5))*14*(1-e);c.translate(0,-j);duck(78,{mood:e>.2?'calm':'happy',t,towel:e<.25,up:e>.2});c.restore();bathFront();c.restore();
+ const q=back(lin(t,C.home+.3,C.home+.6))*(1-lin(t,C.T0-.5,C.T0-.3));txt('THE DUCK IS FINE.',540,300,138,{sc:q});
+ if(t<C.T0-.3){const a=lin(t,C.home+.5,C.home+.8);c.globalAlpha=a;rr(230,1345,620,72,24,'rgba(255,255,255,.94)');txt('just maths, not financial advice',540,1383,32,{font:'Inter',wt:'700'});c.globalAlpha=1}
+ if(e>0){const y0=mix(2000,-120,eio(e));c.fillStyle=WAT;c.beginPath();c.moveTo(-50,2100);for(let x=-50;x<=1150;x+=20)c.lineTo(x,y0+wave(x,t,34));c.lineTo(1150,2100);c.fill();c.strokeStyle='#d8f3fa';c.lineWidth=14;c.beginPath();for(let x=-50;x<=1150;x+=20)c.lineTo(x,y0+wave(x,t,34));c.stroke()}
+ c.restore()}
+function hook(t,s){if(s<=0)return;txt('1 BOTTLE A DAY',540,265,150,{sc:s,stroke:'#fff',sw:22});txt('VS. 1 BATHTUB',540,425,150,{sc:s,col:'#b8402c',stroke:'#fff',sw:22})}
+function render(r){if(r<2.75){cold(r);return}main(r+C.D)}
+// cold open: the flooded bathroom first (result), then a fast rewind to day 1
+function cold(r){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const rew=r>=2.15;const t=rew?mix(15.4,3.6,eio(lin(r,2.15,2.72))):13.95+r*.7;
+ const sh=r<.4?26*(1-r/.4):rew?5:0;c.save();c.translate(540,960);c.scale(1.05,1.05);c.translate(-540+(rnd(Math.floor(r*30))-.5)*2*sh,-960+(rnd(Math.floor(r*30)+9)-.5)*2*sh);const w=room(t);
+ if(rew){hud(t,w);c.fillStyle='rgba(31,58,77,.16)';c.fillRect(-50,-50,1200,2100);for(let i=0;i<7;i++){const y=((i*300-r*2600)%2100+2100)%2100-60;c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-50,y,1200,10+rnd(i)*26)}const q=back(lin(r,2.15,2.32));c.save();c.translate(540,900);c.scale(q,q);rr(-260,-130,520,260,50,'rgba(31,58,77,.9)');c.fillStyle='#fff';for(const x of [-20,130]){c.beginPath();c.moveTo(x-110,0);c.lineTo(x+20,-80);c.lineTo(x+20,80);c.fill()}c.restore()}
+ else{txt('1 BOTTLE A DAY',540,275,146,{sc:1+.05*Math.exp(-r*9),stroke:'#fff',sw:24});txt('DID THIS',540,455,205,{sc:1+(r>.9?.25*Math.exp(-(r-.9)*8):0),col:'#b8402c',stroke:'#fff',sw:28})}
+ c.restore();txt('sage & sum',540,1540,28,{font:'Inter',wt:'900',col:'rgba(31,58,77,.8)',stroke:'rgba(255,255,255,.75)',sw:8})}
+function main(t){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;let sh=0;for(const [h,s] of [[C.full,24],[C.flood+.15,20],[C.lock,24],[C.lock2,20],[C.split+.3,10]]){const k=t-h;if(k>=0&&k<.45)sh=Math.max(sh,s*(1-k/.45))}
+ c.fillStyle=PINK;c.fillRect(0,0,1080,1920);c.save();c.translate(540,960);c.scale(1.05,1.05);c.translate(-540+(rnd(Math.floor(t*30))-.5)*2*sh,-960+(rnd(Math.floor(t*30)+9)-.5)*2*sh);
+ if(t<C.split+.45){const w=room(t);
+  if(t<C.days[0][0]+.1)hook(t,(1+.02*Math.sin(t*6))*(1-eio(lin(t,3.3,3.55))));
+  hud(t,w);
+  const z=1375;
+  sticker('7 bottles. 3.5 litres.',540,570,74,t,4.8,6.6,{rot:.02});
+  sticker('1 month: we have lift-off',540,570,78,t,7.65,8.7,{rot:-.03,bg:YEL});
+  sticker('half full',540,570,96,t,10.0,10.75,{rot:.03});
+  sticker('FULL',790,590,170,t,C.full,C.flood+.05,{rot:-.05,bg:CORAL,col:'#fff'});
+  sticker('80 bottles to go',540,570,84,t,C.flood+.45,15.5,{rot:.03,bg:YEL});
+  if(t>=C.lock){const p=1+.35*Math.exp(-(t-C.lock)*6);txt('€547.50',540,300,235,{col:'#b8402c',stroke:'#fff',sw:28,sc:p});txt('A YEAR. ON WATER.',540,470,84,{sc:back(lin(t,C.lock+.4,C.lock+.7)),stroke:'#fff',sw:18});txt('365 bottles. 182.5 litres. 1.3 baths.',540,575,44,{font:'Inter',wt:'900',op:lin(t,C.lock+1.2,C.lock+1.5),stroke:'#fff',sw:12})}}
+ if(t<C.refill+.45)split(t);if(t<C.home+.45)refill(t);home(t);
+ let f=0;for(const [h,a] of [[C.full,.5],[C.lock,.5],[C.lock2,.45]])if(t>=h)f=Math.max(f,a*Math.exp(-(t-h)*9));if(f>.01){c.fillStyle=`rgba(255,255,255,${f})`;c.fillRect(-50,-50,1200,2100)}
+ c.restore();
+ txt('sage & sum',540,1540,28,{font:'Inter',wt:'900',col:'rgba(31,58,77,.8)',stroke:'rgba(255,255,255,.75)',sw:8});
+ const sm=t>3.8&&t<C.split?'€1.50 per 0.5 l bottle, no deposit. Average Dutch bath: 142 l (CBS)':t>C.split+.5&&t<C.refill?'182.5 l x €2.71 per 1,000 l, Dutch average 2026 with tax':'';
+ if(sm){c.font='700 27px Inter';const w=c.measureText(sm).width+44;rr(540-w/2,t<C.split?1418:1472,w,48,24,'rgba(255,255,255,.9)');txt(sm,540,(t<C.split?1443:1497),27,{font:'Inter',wt:'700'})}
+}
+window.render=render;
+</script></body></html>
