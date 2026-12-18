@@ -24,3 +24,7 @@ retry with savings first and a daily limit. Chiptune soundtrack in code. Order: 
 Episode 6 (17 Dec 2026): bath.html + bath_cfg.py + vo_bath.py + audio_bath.py, "1 bottle a day did this". Retro pink bathroom cutaway: 365 water
 bottles fill a bath, rubber duck character, empties pile up, overflow, tap costs EUR 0.50, refill. Opens on the flooded result, then rewinds to day 1.
 Order: vo_bath.py, bath_cfg.py, audio_bath.py, render.js. Voice bm_george, lang en-gb. 1080p two-pass at 900k is about 3.6 MB and uploads fine.
+
+Episode 7 (18 Dec 2026): snow.html + snow_cfg.py + vo_snow.py + audio_snow.py, "It started with EUR 1". Papercut winter night: a penguin runs on a
+snowball that grows with the 52-week savings challenge (EUR 1,378) and sweeps up a snowman, then 52 pine trees are the bar chart and flip into a ski slope.
+Opens on the result, rewinds, and loops by growing the cold open out of the ball. Order: vo_snow.py, snow_cfg.py, audio_snow.py, render.js (2 chunks, about 2 min on 2 cores).
