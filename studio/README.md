@@ -28,3 +28,8 @@ Order: vo_bath.py, bath_cfg.py, audio_bath.py, render.js. Voice bm_george, lang 
 Episode 7 (18 Dec 2026): snow.html + snow_cfg.py + vo_snow.py + audio_snow.py, "It started with EUR 1". Papercut winter night: a penguin runs on a
 snowball that grows with the 52-week savings challenge (EUR 1,378) and sweeps up a snowman, then 52 pine trees are the bar chart and flip into a ski slope.
 Opens on the result, rewinds, and loops by growing the cold open out of the ball. Order: vo_snow.py, snow_cfg.py, audio_snow.py, render.js (2 chunks, about 2 min on 2 cores).
+
+Episode 8 (19 Dec 2026): knit.html + knit_cfg.py + vo_knit.py + audio_knit.py, "Christmas ends in 2029". The whole picture is knitted: a 108x216 canvas is
+mapped to V-shaped stitches (MAP + shade texture), with crisp Anton text under the stitch shading and sewn-on labels on top. The EUR 800 debt is a reindeer's
+jumper: payments unravel it, interest knits it back (macro scene: 1 stitch = EUR 1). Scene changes are re-knit row by row with needles.
+Order: vo_knit.py, knit_cfg.py, audio_knit.py, render.js (2 chunks).
