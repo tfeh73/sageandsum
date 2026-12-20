@@ -33,3 +33,7 @@ Episode 8 (19 Dec 2026): knit.html + knit_cfg.py + vo_knit.py + audio_knit.py, "
 mapped to V-shaped stitches (MAP + shade texture), with crisp Anton text under the stitch shading and sewn-on labels on top. The EUR 800 debt is a reindeer's
 jumper: payments unravel it, interest knits it back (macro scene: 1 stitch = EUR 1). Scene changes are re-knit row by row with needles.
 Order: vo_knit.py, knit_cfg.py, audio_knit.py, render.js (2 chunks).
+
+Episode 9 (20 Dec 2026): tower.html + tower_cfg.py + vo_tower.py + audio_tower.py, "Rent ate 5 months". A calendar apartment block (12 floors, 365 windows, one
+per day of pay) drawn on canvas; five monsters with stretchy arms slap their colour on the windows they take, seasons change in the sky, a EUR 50 bill gets
+kicked off the roof, fireworks, and rent is back on 1 January (loops into the hook). Order: vo_tower.py, tower_cfg.py, audio_tower.py, render.js (2 chunks).
